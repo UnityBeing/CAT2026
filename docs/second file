@@ -1,0 +1,31 @@
+# Verification
+
+## Before (no shim)
+
+resmon → CPU tab → Aiseesoft
+Cores 0–15: ~100%
+Cores 16–23: 0%
+Desktop: laggy, can't type smoothly
+
+
+## After (32-bit compat shim applied)
+
+resmon → CPU tab → Aiseesoft
+Cores 0–15: ~60–80%
+Cores 16–23: ~40–60%
+Desktop: smooth, can type, browse, check progress
+
+
+## CMD verification
+
+wmic process where "name='AiseesoftVideoConverterUltimate.exe'" get ProcessId,ThreadCount
+
+
+Expected: ThreadCount = 24 (was 16 before shim)
+
+## typeperf (per-core, all 24)
+
+typeperf "\Processor(0)% Processor Time" "\Processor(1)% Processor Time" "\Processor(2)% Processor Time" "\Processor(3)% Processor Time" "\Processor(4)% Processor Time" "\Processor(5)% Processor Time" "\Processor(6)% Processor Time" "\Processor(7)% Processor Time" "\Processor(8)% Processor Time" "\Processor(9)% Processor Time" "\Processor(10)% Processor Time" "\Processor(11)% Processor Time" "\Processor(12)% Processor Time" "\Processor(13)% Processor Time" "\Processor(14)% Processor Time" "\Processor(15)% Processor Time" "\Processor(16)% Processor Time" "\Processor(17)% Processor Time" "\Processor(18)% Processor Time" "\Processor(19)% Processor Time" "\Processor(20)% Processor Time" "\Processor(21)% Processor Time" "\Processor(22)% Processor Time" "\Processor(23)% Processor Time"
+
+
+All 24 lines should show non-zero values during the warp stage.
