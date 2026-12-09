@@ -1,6 +1,3 @@
-# CAT2026
-"32-bit Compatibility Mode fix for hybrid CPU E-core scheduling. Aiseesoft + Numba/OpenMP thread pools."
-
 # CAT — 32-bit Compatibility Fix for Hybrid CPUs
 
 > **The 32-bit ACT shim that unlocks E-cores for 32-bit apps with Numba/OpenMP thread pools.**
